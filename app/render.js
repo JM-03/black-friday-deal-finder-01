@@ -62,8 +62,10 @@ export function dealCard(deal) {
 
   const others = sameProductElsewhere(deal);
   if (others.length > 0) {
-    const cheapest = deal.sale <= Math.min(...others.map((o) => o.sale));
-    card.appendChild(el("p", "also", "Also " + money(others[0].sale) + " at " + others[0].store + (cheapest ? " — this is the cheapest." : " — cheaper there.")));
+    const otherMin = Math.min(...others.map((o) => o.sale));
+    const cheapest = deal.sale < otherMin;
+    const samePrice = deal.sale === otherMin;
+    card.appendChild(el("p", "also", "Also " + money(others[0].sale) + " at " + others[0].store + (cheapest ? " — this is the cheapest." : samePrice ? " — same price there." : " — cheaper there.")));
   }
 
   const meta = el("p", "meta", "Checked " + checkedLabel(deal.checked) + " · Source: " + deal.source);
