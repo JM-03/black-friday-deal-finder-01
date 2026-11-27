@@ -36,6 +36,17 @@ a { color: #0b5fff; }
 .off-badge { background: #d92d20; color: #fff; font-size: 13px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
 .saved { margin: 4px 0 10px; font-size: 13.5px; color: #067647; font-weight: 600; }
 .signal-line { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 10px; font-size: 13.5px; }
+.score-line { margin: 0 0 10px; font-size: 13.5px; color: #344054; }
+.score-line strong { color: #101828; }
+.history-chip { flex: none; background: #ecfdf3; color: #027a48; border: 1px solid #a6f4c5; font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 999px; margin-top: 1px; }
+.also { margin: 0 0 10px; font-size: 12.5px; color: #175cd3; font-weight: 600; }
+.frontpage { background: #101828; color: #fff; border-radius: 14px; padding: 18px 20px; margin: 0 0 18px; }
+.frontpage h2 { margin: 0 0 4px; font-size: 19px; }
+.frontpage-note { margin: 0 0 10px; color: #d0d5dd; font-size: 13.5px; }
+.frontpage-list { margin: 0; padding-left: 22px; columns: 2; column-gap: 28px; }
+.frontpage-list li { margin: 5px 0; font-size: 14px; }
+.frontpage-list a { color: #fff; font-weight: 700; text-decoration: none; }
+.frontpage-list a:hover { text-decoration: underline; }
 .signal { flex: none; font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 999px; margin-top: 1px; }
 .signal-all-time-low { background: #dcfae6; color: #067647; }
 .signal-strong { background: #fffaeb; color: #b54708; }

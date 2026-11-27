@@ -12,7 +12,7 @@
   <div class="wrap">
     <p class="eyebrow">Black Friday · 27 Nov 2026 · Cyber Monday to 30 Nov</p>
     <h1>Deal Check</h1>
-    <p class="tagline">47 Black Friday deals, each with its store, sale price, usual price
+    <p class="tagline">72 Black Friday deals, each with its store, sale price, usual price
     and the time its price was checked — plus an honest verdict on whether it
     is really a deal. No invented prices: every deal names the source that
     showed it.</p>
@@ -22,6 +22,8 @@
   <section id="stats" class="stats" aria-label="Board totals"></section>
 
   <div id="board-view">
+    <section id="frontpage" class="frontpage" aria-label="Top 10 deals"></section>
+
     <section class="controls" aria-label="Search and filters">
       <label class="control control-search">Search
         <input id="search" type="search" placeholder="Try “AirPods”, “TV” or “Best Buy”" autocomplete="off">
@@ -37,6 +39,7 @@
       </label>
       <label class="control">Sort by
         <select id="sort">
+          <option value="score">Deal score</option>
           <option value="discount">Biggest discount %</option>
           <option value="saving">Biggest saving $</option>
           <option value="price-low">Lowest price</option>
@@ -58,6 +61,15 @@
     the sale price and the usual price — no usual price was invented, and no
     deal comes from a source dated before the competition opened. Prices move
     all day on Black Friday, so check the price at the store before you buy.</p>
+    <p><strong>How the Deal Score works.</strong> Every deal scores 0–100 from
+    its own numbers: the discount % off the usual price, plus a bonus for the
+    verdict (all-time low +25, strong +12, good +6), plus a bonus for dollars
+    saved ($200+ is +12, $100+ is +8, $50+ is +4), capped at 100. The "why"
+    line on each card names the parts, so the score can be recomputed from the
+    card. The usual price is the one the named source stated — not a
+    manufacturer's list price. Where a source says the list price was raised
+    before the sale, the card says so. Cashback and coupons are not counted in
+    the savings shown: those are price cuts only.</p>
     <p>Deal Check is an independent deal finder. Store names belong to their
     owners; links go to each store's own search for the product.</p>
   </div>

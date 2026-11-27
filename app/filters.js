@@ -1,8 +1,8 @@
 // Search, filter and sort: pure functions over the deals list, so the page
 // and the tests (if any) share the same rules. A filter never hides a deal
-// silently — the page always says how many of the 47 deals match.
+// silently — the page always says how many of the deals match.
 
-import { discountPct } from "./deals.js";
+import { discountPct, dealScore } from "./deals.js";
 
 export const DISCOUNT_BANDS = {
   all: { label: "Any discount", min: 0 },
@@ -29,6 +29,7 @@ export function applyFilters(deals, { query = "", category = "all", store = "all
 
 export function sortDeals(deals, sort) {
   const rows = deals.slice();
+  if (sort === "score") return rows.sort((a, b) => dealScore(b) - dealScore(a) || (b.was - b.sale) - (a.was - a.sale));
   if (sort === "discount") return rows.sort((a, b) => discountPct(b) - discountPct(a) || a.sale - b.sale);
   if (sort === "saving") return rows.sort((a, b) => (b.was - b.sale) - (a.was - a.sale));
   if (sort === "price-low") return rows.sort((a, b) => a.sale - b.sale);

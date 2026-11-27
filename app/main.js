@@ -5,7 +5,7 @@
 
 import { DEALS } from "./deals.js";
 import { applyFilters, sortDeals, uniqueValues, DISCOUNT_BANDS } from "./filters.js";
-import { dealCard, renderStats, renderDetail } from "./render.js";
+import { dealCard, renderStats, renderDetail, renderFrontpage } from "./render.js";
 
 const grid = document.getElementById("grid");
 const countLine = document.getElementById("count-line");
@@ -46,12 +46,20 @@ function currentFilters() {
   };
 }
 
+const SORT_LABEL = {
+  score: "highest Deal Score first",
+  discount: "biggest discount first",
+  saving: "biggest saving first",
+  "price-low": "lowest price first",
+  "price-high": "highest price first",
+};
+
 function renderBoard() {
   const rows = sortDeals(applyFilters(DEALS, currentFilters()), sortSelect.value);
   grid.textContent = "";
   for (const deal of rows) grid.appendChild(dealCard(deal));
   countLine.textContent = rows.length === DEALS.length
-    ? "Showing all " + DEALS.length + " deals, biggest discount first."
+    ? "Showing all " + DEALS.length + " deals, " + (SORT_LABEL[sortSelect.value] || "biggest discount first") + "."
     : "Showing " + rows.length + " of " + DEALS.length + " deals.";
   if (rows.length === 0) {
     countLine.textContent = "No deals match those filters — try clearing the search or widening the discount.";
@@ -96,6 +104,7 @@ function initFromQuery() {
 }
 initFromQuery();
 renderStats(document.getElementById("stats"));
+renderFrontpage(document.getElementById("frontpage"));
 for (const input of [searchInput, categorySelect, storeSelect, bandSelect, sortSelect]) {
   input.addEventListener("input", renderBoard);
   input.addEventListener("change", renderBoard);

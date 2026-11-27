@@ -3,7 +3,7 @@
 // plain DOM built from deals.js, so the screenshots always show the same
 // numbers the data file carries.
 
-import { DEALS, SIGNAL_LABEL, discountPct, savedUsd } from "./deals.js";
+import { DEALS, SIGNAL_LABEL, discountPct, savedUsd, dealScore, scoreWhy, historyNote } from "./deals.js";
 
 export function money(n) {
   return "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
@@ -48,10 +48,23 @@ export function dealCard(deal) {
   card.appendChild(prices);
   card.appendChild(el("p", "saved", "You save " + money(savedUsd(deal)) + " vs the usual price"));
 
+  const score = el("p", "score-line");
+  score.appendChild(el("strong", null, "Deal score " + dealScore(deal) + "/100"));
+  score.appendChild(document.createTextNode(" — " + scoreWhy(deal)));
+  card.appendChild(score);
+
   const signal = el("p", "signal-line");
   signal.appendChild(signalBadge(deal));
+  const history = historyNote(deal);
+  if (history) signal.appendChild(el("span", "history-chip", history));
   signal.appendChild(el("span", "evidence", deal.evidence));
   card.appendChild(signal);
+
+  const others = sameProductElsewhere(deal);
+  if (others.length > 0) {
+    const cheapest = deal.sale <= Math.min(...others.map((o) => o.sale));
+    card.appendChild(el("p", "also", "Also " + money(others[0].sale) + " at " + others[0].store + (cheapest ? " — this is the cheapest." : " — cheaper there.")));
+  }
 
   const meta = el("p", "meta", "Checked " + checkedLabel(deal.checked) + " · Source: " + deal.source);
   card.appendChild(meta);
@@ -64,6 +77,29 @@ export function dealCard(deal) {
   shop.textContent = "View at " + deal.store + " →";
   card.appendChild(shop);
   return card;
+}
+
+export function topDeals(n) {
+  return DEALS.slice().sort((a, b) => dealScore(b) - dealScore(a) || savedUsd(b) - savedUsd(a)).slice(0, n);
+}
+
+// The Frontpage: the 10 best deals by Deal Score, the way a deal editor
+// would pick them — highest score first, ties broken by dollars saved.
+export function renderFrontpage(root) {
+  root.textContent = "";
+  root.appendChild(el("h2", null, "Frontpage — the 10 best deals"));
+  root.appendChild(el("p", "frontpage-note", "Picked by Deal Score, not by discount alone: a 67%-off all-time low outranks a 67%-off routine cut."));
+  const list = el("ol", "frontpage-list");
+  for (const [i, deal] of topDeals(10).entries()) {
+    const li = el("li", null);
+    const a = document.createElement("a");
+    a.href = "#deal/" + deal.id;
+    a.textContent = deal.name;
+    li.appendChild(a);
+    li.appendChild(document.createTextNode(" — " + deal.store + " " + money(deal.sale) + " · score " + dealScore(deal) + "/100"));
+    list.appendChild(li);
+  }
+  root.appendChild(list);
 }
 
 export function renderStats(root) {
@@ -119,8 +155,14 @@ export function renderDetail(root, deal) {
   verdict.appendChild(el("h3", null, "Is it really a deal?"));
   const line = el("p", "signal-line");
   line.appendChild(signalBadge(deal));
+  const history = historyNote(deal);
+  if (history) line.appendChild(el("span", "history-chip", history));
   line.appendChild(el("span", "evidence", deal.evidence));
   verdict.appendChild(line);
+  const scoreLine = el("p", "score-line");
+  scoreLine.appendChild(el("strong", null, "Deal score " + dealScore(deal) + "/100"));
+  scoreLine.appendChild(document.createTextNode(" — " + scoreWhy(deal) + ". The score is discount % + signal bonus + savings bonus, capped at 100."));
+  verdict.appendChild(scoreLine);
   wrap.appendChild(verdict);
 
   wrap.appendChild(el("p", "meta", "Price checked " + checkedLabel(deal.checked) + " · Source: " + deal.source + " · Prices move on Black Friday — check the price at the store before you buy."));
